@@ -1,9 +1,12 @@
 use strict;
 use warnings;
 use Test::More;
+BEGIN {
+    eval { require PDL::ML::Vector::FAISS; 1 }
+        or plan skip_all => 'PDL::ML::Vector::FAISS not installed';
+}
 use PDL::LiteF;
 use PDL::ML::RAG::VectorStore;
-use PDL::ML::Vector::FAISS;
 
 subtest 'FAISS VectorStore' => sub {
     my $vs = PDL::ML::RAG::VectorStore->new(backend => 'faiss', vector_size => 4);
