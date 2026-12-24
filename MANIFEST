@@ -9,3 +9,5 @@ lib/PDL/ML/RAG.pm
 lib/PDL/ML/RAG/VectorStore.pm
 t/02-vectorstore.t
 xt/faiss-vectorstore.t
+.perlcriticrc
+xt/01-critic.t
